@@ -19,11 +19,6 @@ for k = 1:length(n_values)
     x_true = ones(n,1);
     b = A*x_true;
 
-
-    % ==========================
-    % Our implementation
-    % ==========================
-
     tic;
 
     [L,U,p] = lu_decomposition(A);
@@ -32,21 +27,15 @@ for k = 1:length(n_values)
     my_times(k) = toc;
 
 
-    % ==========================
-    % MATLAB
-    % ==========================
+    % MATLAB   
 
     tic;
 
     x_matlab = A\b;
 
     matlab_times(k) = toc;
-
-
-    % ==========================
-    % Errors
-    % ==========================
-
+    
+    %%error
     my_errors(k) = ...
         relative_forward_error(x_my,x_true);
 
